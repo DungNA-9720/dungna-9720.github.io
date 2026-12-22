@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nguyễn Anh Dũng</title>
-<meta name="description" content="Nguyễn Anh Dũng is a data scientist and machine learning engineer in Hanoi working on EEG brain signals, production ML and AI agents.">
-<meta property="og:title" content="Nguyễn Anh Dũng, data scientist and machine learning engineer">
-<meta property="og:description" content="EEG brain signals, production ML and AI agents. Based in Hanoi.">
+<meta name="description" content="Nguyễn Anh Dũng is a machine learning engineer in Hanoi who takes models to production and builds AI agents and MCP servers.">
+<meta property="og:title" content="Nguyễn Anh Dũng, machine learning engineer">
+<meta property="og:description" content="Production ML, AI agents and MCP servers. Based in Hanoi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7a8b0'/%3E%3Cpath d='M3 17h6l3-9 5 17 4-12 2 4h6' fill='none' stroke='%232b0a1a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,58 +26,48 @@
   </nav>
   <div class="intro">
     <h1>Nguyễn Anh Dũng</h1>
-    <p>Data scientist and machine learning engineer in Hanoi. I train models that read brain signals, and I build the services that put models to work.</p>
+    <p>Machine learning engineer in Hanoi. I take models from raw data to production, and build the agents that put them to use.</p>
   </div>
   <figure>
-    <canvas id="eeg" role="img" aria-label="Six simulated EEG channels scrolling from right to left"></canvas>
+    <svg id="flow" role="img" aria-label="An agent receives a request and routes it to SQL tools, an MCP server or a classifier"></svg>
     <figcaption>
-      <div id="states" role="group" aria-label="Brain state"></div>
-      <p id="note" aria-live="polite"></p>
+      <div id="tasks" class="choices" role="group" aria-label="Request"></div>
+      <p id="flow-note" class="note" aria-live="polite"></p>
     </figcaption>
   </figure>
 </header>
 
 <main>
   <section id="work" class="band">
-    <h2>Brain signals</h2>
-    <p class="lead">My research thread since university: turning noisy EEG into a state a device can respond to.</p>
-    <div class="projects">
+    <h2>Machine learning in production</h2>
+    <p class="lead">From messy data to a monitored service.</p>
+    <div class="projects two">
       <article>
-        <h3>Sleep and focus models for a healthcare device</h3>
-        <p>Trained models that classify EEG into real-time sleep states and focus level, and maintained an LSTM as new data arrived. Put the model inside a mobile app with C and Swift, where its output drives feedback through wearable devices.</p>
-        <p class="tools">PyTorch, MLflow, FastAPI, AWS, C, Swift, Objective-C</p>
+        <h3>Product categorisation</h3>
+        <p>Used LLMs to flag mislabelled products and correct the training set, then embedded product names and compared CatBoost and XGBoost against a logistic regression baseline. Added synthetic samples for rare classes, tuned with Optuna, and scored on macro F1 because the data was heavily imbalanced.</p>
+        <p class="tools">scikit-learn, CatBoost, XGBoost, Optuna, embeddings, LLM APIs, SageMaker</p>
       </article>
       <article>
-        <h3>Neurofeedback for cognitive training</h3>
-        <p>Recorded EEG with an EMOTIV headset, using a PyGame platform that guides participants through each labelled state. Filtered the signal and extracted features with wavelets and the Fast Fourier Transform, then trained neural networks on them.</p>
-        <p class="tools">Python, PyTorch, PyGame, MATLAB, EMOTIV</p>
-      </article>
-      <article>
-        <h3>Motor imagery classification</h3>
-        <p>My bachelor thesis: comparing methods that recognise an imagined movement from EEG alone, and applying the result.</p>
-        <p class="tools">Python, PyTorch, MATLAB</p>
+        <h3>OCR serving pipeline</h3>
+        <p>Deployed an OCR model behind synchronous and asynchronous APIs, with a Redis job queue and PostgreSQL so that heavy traffic waits in line instead of overloading the system. Wrote edge-case tests for the output and monitored the service in CloudWatch.</p>
+        <p class="tools">Redis Queue, PostgreSQL, Docker, EC2, S3, CloudWatch</p>
       </article>
     </div>
   </section>
 
-  <section class="band deep">
-    <h2>Production ML and agents</h2>
-    <p class="lead">From messy data to a monitored service.</p>
-    <div class="projects">
-      <article>
-        <h3>Product categorisation</h3>
-        <p>Used LLMs to flag mislabelled products and correct the training set, then embedded product names and tuned CatBoost and XGBoost with Optuna. Added synthetic samples for rare classes and scored on macro F1, because the data was heavily imbalanced.</p>
-        <p class="tools">CatBoost, XGBoost, Optuna, embeddings, SageMaker</p>
-      </article>
-      <article>
-        <h3>OCR serving pipeline</h3>
-        <p>Designed synchronous and asynchronous APIs around an OCR model, with a Redis job queue and PostgreSQL so that heavy traffic waits in line instead of overloading the system. Built an MCP server so AI agents can use the service directly.</p>
-        <p class="tools">MCP, Redis Queue, PostgreSQL, Docker, CloudWatch</p>
-      </article>
+  <section id="agents" class="band deep">
+    <h2>Agents and tools</h2>
+    <p class="lead">Language models become useful once they can reach real data and real services.</p>
+    <div class="projects two">
       <article>
         <h3>Customer-service agent for e-commerce</h3>
-        <p>Built an agent that answers shoppers in real time through custom SQL tools, and tested it on a real Shopify store. Shipped the backend, web interface and MCP server as separate containers to EC2 through CI/CD. Also built agents for image and video generation.</p>
-        <p class="tools">MCP, FastAPI, SQL, OpenAI, OpenRouter, Shopify API, Docker, AWS</p>
+        <p>Built an agent that answers shoppers in real time through custom SQL tools, and tested its live chat on a real Shopify store. Shipped it to EC2 as separate containers through CI/CD. Also built specialised agents for image and video generation.</p>
+        <p class="tools">FastAPI, SQL, OpenAI, OpenRouter, Shopify API, Docker, AWS</p>
+      </article>
+      <article>
+        <h3>MCP servers</h3>
+        <p>Built one MCP server that lets AI agents use the asynchronous OCR API directly, and another that opens the e-commerce agent to existing agents.</p>
+        <p class="tools">MCP, Python, Docker</p>
       </article>
     </div>
   </section>
@@ -95,6 +85,35 @@
         <p>A personal assistant on Discord powered by a local LLM through Ollama. It manages a Trello board, summarises VnExpress news, checks the weather and sends a morning brief, all in Vietnamese.</p>
         <span>Python, Ollama, Discord</span>
       </a>
+    </div>
+  </section>
+
+  <section id="signals" class="band deep">
+    <h2>Machine learning on brain signals</h2>
+    <p class="lead">My research specialism: turning noisy EEG into a state that a device can respond to.</p>
+    <figure class="eeg">
+      <canvas id="eeg" role="img" aria-label="Six simulated EEG channels scrolling from right to left"></canvas>
+      <figcaption>
+        <div id="states" class="choices" role="group" aria-label="Brain state"></div>
+        <p id="eeg-note" class="note" aria-live="polite"></p>
+      </figcaption>
+    </figure>
+    <div class="projects">
+      <article>
+        <h3>Sleep and focus models for a healthcare device</h3>
+        <p>Trained models that classify EEG into real-time sleep states and focus level, and maintained an LSTM as new data arrived. Put the model inside a mobile app with C and Swift, where its output drives feedback through wearable devices.</p>
+        <p class="tools">PyTorch, MLflow, FastAPI, AWS, C, Swift, Objective-C</p>
+      </article>
+      <article>
+        <h3>Neurofeedback for cognitive training</h3>
+        <p>Recorded EEG with an EMOTIV headset, using a PyGame platform that guides participants through each labelled state. Filtered the signal and extracted features with wavelets and the Fast Fourier Transform, then trained neural networks on them.</p>
+        <p class="tools">Python, PyTorch, PyGame, MATLAB, EMOTIV</p>
+      </article>
+      <article>
+        <h3>Motor imagery classification</h3>
+        <p>My bachelor thesis: comparing methods that recognise an imagined movement from EEG alone, and applying the result.</p>
+        <p class="tools">Python, PyTorch, MATLAB</p>
+      </article>
     </div>
   </section>
 
@@ -116,13 +135,14 @@
     <img src="assets/portrait.jpg" width="300" height="400" alt="Portrait of Nguyễn Anh Dũng">
     <div>
       <h2>About</h2>
-      <p>I have five years of experience across research and production, in healthcare, e-commerce and manufacturing. I studied biomedical electronics in Hanoi and data engineering at Paris-Saclay, and EEG has connected the two. I like covering the whole path: collecting the data, choosing the model, and keeping it running once people depend on it.</p>
-      <p>I have worked with Earable Neuroscience, the COMELEC department at Télécom Paris (as an intern, then a research engineer) and the Signals and Systems lab at university.</p>
+      <p>I have five years of experience across research and production, in healthcare, e-commerce and manufacturing. I work on classical and deep learning models, the services around them, and agents that call them through tools and MCP. I like covering the whole path: collecting the data, choosing the model, and keeping it running once people depend on it.</p>
+      <p>I studied biomedical electronics in Hanoi and data engineering at Paris-Saclay, which is where my work on EEG comes from. I have worked with Earable Neuroscience, the COMELEC department at Télécom Paris (as an intern, then a research engineer) and the Signals and Systems lab at university.</p>
       <p>In 2019 I won second award in the Robotics Challenge Program at Chiba Institute of Technology in Japan. At university I volunteered with the blood donation club for three years. Away from work I play badminton, and I sing and dance.</p>
       <dl>
-        <dt>Modelling</dt><dd>Python, PyTorch, scikit-learn, data analysis, NLP, signal processing, MATLAB</dd>
-        <dt>Deployment</dt><dd>Docker, AWS, FastAPI, SQL, MLflow, MCP</dd>
-        <dt>Devices</dt><dd>C, C#, Swift, Objective-C</dd>
+        <dt>Models</dt><dd>PyTorch, scikit-learn, CatBoost, XGBoost, Optuna, NLP, data analysis</dd>
+        <dt>Agents</dt><dd>MCP, tool calling, OpenAI, OpenRouter, Ollama</dd>
+        <dt>Production</dt><dd>Python, FastAPI, SQL, Docker, AWS, MLflow, CI/CD</dd>
+        <dt>Also</dt><dd>C, C#, Swift, Objective-C, MATLAB</dd>
         <dt>Languages</dt><dd>Vietnamese, English (advanced)</dd>
       </dl>
     </div>

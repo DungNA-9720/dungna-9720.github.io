@@ -10,7 +10,7 @@ Sửa file rồi push lên `main`. GitHub Actions (`.github/workflows/deploy.yml
 |---|---|
 | Nội dung (dự án, kinh nghiệm, giới thiệu, liên hệ) | `index.html` |
 | Màu sắc, bố cục | `style.css` (màu nằm ở `:root` đầu file) |
-| Sóng EEG mô phỏng ở đầu trang | `main.js` |
+| Sơ đồ agent ở đầu trang, sóng EEG mô phỏng ở mục brain signals | `main.js` |
 | Ảnh chân dung | `assets/portrait.jpg` |
 
 Thêm công việc mới: chép một dòng `<li>` trong `<ol class="timeline">` và đặt lên đầu danh sách.
