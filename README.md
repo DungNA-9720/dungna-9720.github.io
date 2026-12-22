@@ -1,6 +1,6 @@
 # Trang cá nhân
 
-Trang tĩnh HTML/CSS/JS, không cần build: https://dungna-9720.github.io/dungna-personal-page/
+Trang tĩnh HTML/CSS/JS, không cần build: https://dungna-9720.github.io/
 
 ## Cập nhật
 
