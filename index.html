@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nguyễn Anh Dũng</title>
+<meta name="description" content="Nguyễn Anh Dũng is a machine learning engineer in Hanoi working on EEG brain signals, production ML and AI agents.">
+<meta property="og:title" content="Nguyễn Anh Dũng, machine learning engineer">
+<meta property="og:description" content="EEG brain signals, production ML and AI agents. Based in Hanoi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7a8b0'/%3E%3Cpath d='M3 17h6l3-9 5 17 4-12 2 4h6' fill='none' stroke='%232b0a1a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#code">Code</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Nguyễn Anh Dũng</h1>
+    <p>Machine learning engineer in Hanoi. I train models that read brain signals, and I build the services that put models to work.</p>
+  </div>
+  <figure>
+    <canvas id="eeg" role="img" aria-label="Six simulated EEG channels scrolling from right to left"></canvas>
+    <figcaption>
+      <div id="states" role="group" aria-label="Brain state"></div>
+      <p id="note" aria-live="polite"></p>
+    </figcaption>
+  </figure>
+</header>
+
+<main>
+  <section id="work" class="band">
+    <h2>Brain signals</h2>
+    <p class="lead">My research thread since university: turning noisy EEG into a state a device can respond to.</p>
+    <div class="projects">
+      <article>
+        <h3>Sleep and focus models for a healthcare device</h3>
+        <p>Trained models that classify EEG into real-time sleep states and focus level, and maintained an LSTM as new data arrived. Put the model inside a mobile app with C and Swift, where its output drives live feedback.</p>
+        <p class="tools">PyTorch, MLflow, AWS, C, Swift, Objective-C</p>
+      </article>
+      <article>
+        <h3>Neurofeedback for cognitive training</h3>
+        <p>Recorded EEG with an EMOTIV headset, using a PyGame platform that guides participants through each labelled state. Filtered the signal and extracted features with wavelets and the Fast Fourier Transform, then trained neural networks on them.</p>
+        <p class="tools">Python, PyTorch, PyGame, MATLAB, EMOTIV</p>
+      </article>
+      <article>
+        <h3>Motor imagery classification</h3>
+        <p>My bachelor thesis: comparing methods that recognise an imagined movement from EEG alone, and applying the result.</p>
+        <p class="tools">Python, PyTorch, MATLAB</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <h2>Production ML and agents</h2>
+    <p class="lead">From messy data to a monitored service.</p>
+    <div class="projects">
+      <article>
+        <h3>Product categorisation</h3>
+        <p>Used LLMs to flag mislabelled products and correct the training set, then embedded product names and tuned CatBoost and XGBoost with Optuna. Scored on macro F1, because the classes were heavily imbalanced.</p>
+        <p class="tools">CatBoost, XGBoost, Optuna, embeddings, SageMaker</p>
+      </article>
+      <article>
+        <h3>Customer-service agent for e-commerce</h3>
+        <p>Built an agent that answers shoppers in real time through custom SQL tools. Shipped backend and web interface as separate containers to EC2 through CI/CD, and tested live chat on a real Shopify store.</p>
+        <p class="tools">FastAPI, SQL, OpenAI, Shopify API, Docker, AWS</p>
+      </article>
+      <article>
+        <h3>OCR serving pipeline</h3>
+        <p>Designed synchronous and asynchronous APIs around an OCR model, with a Redis job queue and PostgreSQL so that heavy traffic waits in line instead of overloading the system.</p>
+        <p class="tools">Redis Queue, PostgreSQL, Docker, CloudWatch</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="code" class="band">
+    <h2>Code on GitHub</h2>
+    <div class="repos">
+      <a href="https://github.com/DungNA-9720/videogen-server">
+        <h3>videogen-server</h3>
+        <p>A self-hosted video generation service that runs LTX-2.5 on a single GPU. Jobs arrive over HTTP and queue in order. Long videos are generated in segments, each starting from the last frame of the one before, then joined with ffmpeg.</p>
+        <span>Python, FastAPI, diffusers</span>
+      </a>
+      <a href="https://github.com/DungNA-9720/self-agent">
+        <h3>self-agent</h3>
+        <p>A personal assistant on Discord powered by a local LLM through Ollama. It manages a Trello board, summarises VnExpress news, checks the weather and sends a morning brief, all in Vietnamese.</p>
+        <span>Python, Ollama, Discord</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="experience" class="band rose">
+    <h2>Experience and education</h2>
+    <ol class="timeline">
+      <li><time>Feb 2025 – May 2025</time><div><h3>Machine Learning Engineer</h3><p>Earable Neuroscience</p></div></li>
+      <li><time>May 2024 – Oct 2024</time><div><h3>Research Engineer</h3><p>COMELEC department, Télécom Paris. Self-supervised learning on brain signals.</p></div></li>
+      <li><time>Sep 2023 – Mar 2024</time><div><h3>Research intern</h3><p>COMELEC department, Télécom Paris. Wavelet pre-processing for EEG classification.</p></div></li>
+      <li><time>Oct 2022 – Mar 2024</time><div><h3>Master E3A, Communication and Data Engineering</h3><p>Université Paris-Saclay. Thesis: AIoT based neural decoding and neurofeedback for a cognitive training acceleration.</p></div></li>
+      <li><time>2020 – 2022</time><div><h3>Student researcher</h3><p>Signals and Systems lab. EEG classification methods.</p></div></li>
+      <li><time>Oct 2018 – May 2022</time><div><h3>Bachelor, Biomedical Electronics</h3><p>VNU University of Engineering and Technology, Hanoi. GPA 3.27/4.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="about" class="band about">
+    <img src="assets/portrait.jpg" width="300" height="400" alt="Portrait of Nguyễn Anh Dũng">
+    <div>
+      <h2>About</h2>
+      <p>I studied biomedical electronics in Hanoi and data engineering at Paris-Saclay, and EEG has connected the two. I like covering the whole path: collecting the data, choosing the model, and keeping it running once people depend on it.</p>
+      <p>In 2019 I won second award in the Robotics Challenge Program at Chiba Institute of Technology in Japan. At university I volunteered with the blood donation club for three years. Away from work I play badminton, and I sing and dance.</p>
+      <dl>
+        <dt>Modelling</dt><dd>Python, PyTorch, scikit-learn, NLP, signal processing, MATLAB</dd>
+        <dt>Deployment</dt><dd>Docker, AWS, FastAPI, SQL, MLflow, MCP</dd>
+        <dt>Devices</dt><dd>C, C#, Swift, Objective-C</dd>
+        <dt>Languages</dt><dd>Vietnamese, English (VSTEP, equivalent to B2)</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="band deep">
+  <h2>Get in touch</h2>
+  <p><a class="mail" href="mailto:dung09270@gmail.com">dung09270@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/anh-dung-nguyen-hp">LinkedIn</a><a href="https://github.com/DungNA-9720">GitHub</a></p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
